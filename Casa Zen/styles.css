@@ -1,0 +1,556 @@
+@import url('https://fonts.googleapis.com/css2?family=Lexend+Exa:wght@100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Orbitron:wght@400..900&display=swap');
+*{
+    font-family: "Montserrat", sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden; /* Evita barra horizontal */
+}
+body {
+    font-family: "Montserrat", sans-serif;
+    line-height: 1.6;
+    background-color: #5d7b50;;
+    color: #333;
+    padding: 20px; /* Mantém padding do body */
+    margin: 0;     /* Zera margem do body */
+}
+
+header {
+    background-color: #f6ead3;
+    color: black;
+    padding: 10px 20px; /* Padding lateral igual ao body para completar bordas */
+    text-align: center;
+    margin: -20px -20px 20px -20px; /* Margem negativa compensa padding do body nas laterais e topo */
+    position: relative; /* Para margem negativa funcionar sem quebrar layout */
+}
+
+img {
+    height: 330px;       /* Mantém altura desejada */
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;     /* Evita overflow horizontal se img for larga */
+}
+
+nav ul {
+    list-style: none; /* Remove as bolinhas */
+    margin: 0;
+    padding: 0;
+    display: flex; /* Alinha os itens horizontalmente */
+      align-items: center;
+}
+
+nav li {
+    margin-right:60px; /* Espaçamento entre itens */
+}
+
+nav a {
+    text-decoration: none;
+    color: black;
+    font-size: 1.rem;
+    font-weight: bold;
+}
+#sobre {
+    display: flex;
+    align-items: center; /* Centraliza verticalmente */
+    gap: 50px; /* Espaço entre texto e imagem */
+    max-width: 1500px;
+    margin: 60px auto;
+    padding: 0 20px;
+    
+    border-radius: 15px;
+    min-height: 400px;
+}
+
+#sobre h1 {
+    font-size: 2.5rem;
+    color: #f4ead8; 
+    margin-bottom: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
+    font-family: "Montserrat", sans-serif;
+}
+
+#sobre p {
+    font-size: 1.2rem;
+    color: #e6e3e3;
+    line-height: 1.7;
+    max-width: 500px;
+}
+
+/* Container para texto (metade esquerda) */
+#sobre .texto {
+    flex: 1;
+}
+
+/* Imagem (metade direita) */
+#sobre img {
+    flex: 1;
+    max-width: 100%;
+    height: 450px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+
+#NossoEspaco{
+    padding: 4rem 2rem;
+     max-width: 1500px;
+     height: 400x;
+    margin: 0 auto;
+    text-align: center;
+     /* Fundo suave claro */
+    border-radius: 17px;
+}
+
+#NossoEspaco h2 {
+    font-size: 2.5rem;
+    color: #f4ead8;
+    margin-bottom: 1rem;
+    font-weight: 300;
+}
+
+.carousel-container {
+    position: relative;
+    max-width: 900px;
+    height: 700px;
+    margin: 2rem auto;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.carousel-slides {
+    display: flex;
+    height: 100%;
+    transition: transform 0.6s ease;
+}
+
+.slide {
+    min-width: 100%;
+    position: relative;
+    height: 100%;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.slide-text {
+    position: absolute;
+    bottom: 20px;
+    left: 30px;
+    background: rgba(255,255,255,0.95);
+    padding: 20px 30px;
+    border-radius: 12px;
+    max-width: 500px
+   
+}
+
+.slide-text h3 {
+    color: #4a7c59;
+    margin-bottom: 8px;
+    font-size: 1.8rem;
+}
+
+.carousel-prev, .carousel-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.9);
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.3s;
+}
+
+.carousel-prev { left: 20px; }
+.carousel-next { right: 20px; }
+
+.carousel-prev:hover, .carousel-next:hover {
+    background: white;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.carousel-dots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.5);
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.dot.active {
+    background: #4a7c59;
+    transform: scale(1.2);
+}
+
+@media (max-width: 768px) {
+    .carousel-container { height: 400px; }
+    .slide-text { 
+        bottom: 15px; 
+        left: 20px; 
+        padding: 15px 20px; 
+        max-width: 300px; 
+    }
+}
+
+#serviços {
+    padding: 80px 0; /* Mais padding-top para afastar do footer */
+    padding-top: 5px;
+    background-color:   #5d7b50;
+    text-align: center;
+    width: 100vw; /* Largura total da viewport */
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    box-sizing: border-box;
+}
+
+#serviços h2 {
+     font-size: 2.5rem;
+    color: #f4ead8;
+    margin-bottom: 1rem;
+    font-weight: 300;
+}
+
+#serviços ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    list-style: none;
+    padding: 0 20px; /* Padding interno apenas no conteúdo */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+#serviços li {
+    flex: 1 1 250px;
+    background: #f4ead8;
+    padding: 30px 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 128, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #e0f0e0;
+}
+
+#serviços li:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 128, 0, 0.2);
+}
+
+
+#serviços li:nth-child(1)::before { /* Massagem */
+    content: '';
+    display: block;
+    width: 50px;
+    height: 50px;
+    background-image: url('icons/body-massage.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    margin: 0 auto 15px;
+    filter: hue-rotate(90deg) saturate(0.8); /* Verde zen */
+}
+
+#serviços li:nth-child(2)::before { /* Yoga */
+     content: '';
+    display: block;
+    width: 50px;
+    height: 50px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    margin: 0 auto 15px;
+    filter: hue-rotate(90deg) saturate(0.8); /* Verde zen */
+    background-image: url('icons/yoga.png');
+    /* Mesmos estilos acima */
+}
+
+#serviços li:nth-child(3)::before { /* Meditação */
+     content: '';
+    display: block;
+    width: 50px;
+    height: 50px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    margin: 0 auto 15px;
+    filter: hue-rotate(90deg) saturate(0.8); /* Verde zen */
+    background-image: url('icons/meditacao.png');
+    /* Mesmos estilos acima */
+}
+
+#serviços li:nth-child(4)::before { /* Acupuntura */
+     content: '';
+    display: block;
+    width: 50px;
+    height: 50px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    margin: 0 auto 15px;
+    filter: hue-rotate(90deg) saturate(0.8); /* Verde zen */
+    background-image: url('icons/acupuncture.png');
+}
+
+
+#serviços li {
+    font-size: 1.2rem;
+    color: #4a7c59;
+    font-weight: 500;
+}
+
+.whatsapp-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 1000;
+}
+
+.whatsapp-btn a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #25d366;
+    color: white;
+    padding: 16px 24px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.whatsapp-btn a:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(37, 211, 102, 0.5);
+    background: #128c7e;
+}
+
+.wpp-icon {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .whatsapp-btn {
+        bottom: 20px;
+        right: 20px;
+    }
+    
+    .whatsapp-btn a {
+        padding: 14px 20px;
+        font-size: 13px;
+        gap: 8px;
+    }
+    
+    .wpp-icon {
+        width: 24px;
+        height: 24px;
+    }
+}
+
+#equipe {  /* ← # + nome do ID (SEM .html) */
+    padding: 80px 20px;
+    font-family: "Montserrat", sans-serif;
+}
+
+#equipe  h2 {
+    text-align: center;
+    font-size: 2rem;
+    color: #f4ead8;
+    margin-bottom: 15px;
+}
+
+#equipe p {
+    font-size: 1.3rem;
+    margin-bottom: 50px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    color: #ebe1d0;
+}
+
+.equipe {
+    display: flex;
+    flex-wrap: wrap;           /* Quebra linha após 2 itens */
+    justify-content: space-evenly;  /* Espaçamento uniforme */
+    gap: 40px 60px;            /* Espaço vertical 40px, horizontal 60px */
+    background: transparent;   /* Sem borda branca */
+}
+
+.membro {
+    display: flex;
+    align-items: start;   /* Centraliza verticalmente */
+    gap: 25px;                 /* Espaço entre img + texto */
+    flex: 1  45%;            /* 2 por linha (45% cada) */
+    padding: 25px;
+     /* Fundo sutil */
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.membro img {
+    width: auto;               /* Tamanho ORIGINAL da imagem */
+    height: 350px;             /* Altura fixa, largura proporcional */
+    object-fit: cover;
+    border-radius: 18px;       /* Bordas semi-arredondadas */
+    flex-shrink: 0;
+}
+.membro div {  /* Container do texto */
+    display: flex;
+    flex-direction: column;  /* ✅ h3 ACIMA do p */
+    gap: 8px;                /* Espaço entre h3 e p */
+}
+
+.membro h3 {
+    font-size: 1.4rem;
+    color: #f4ead8;
+    margin: 0;               /* Remove margem padrão */
+}
+
+.membro p {
+    color: #ebe1d0;
+    font-size: 1.2rem;
+    margin: 0;
+}
+
+
+
+/* Mobile */
+@media (max-width: 768px) {
+    .membro {
+        flex: 1 1 100%;        /* 1 por linha no celular */
+    }
+}
+
+.footer {
+    background: inherit;
+    background-color: #f4ead8;
+    color: #e0e6ed;
+    padding: 60px 20px 20px;
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    box-sizing: border-box;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+}
+
+.footer-section h3, .footer-section h4 {
+    color: #4a7c59;
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+}
+
+.footer-section p, .footer-section li {
+
+    color: #6b7c6b;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-section a {
+    color: #4a7c59;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-section a:hover {
+    color: #4a7c59;
+}
+
+.social-links {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.social-links a {
+    width: 45px;
+    height: 45px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+    background: #4a7c59;
+    transform: translateY(-3px);
+}
+
+.social-links i {
+    font-size: 1.2rem;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 40px;
+    margin-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    color: #8a9a9a;
+    font-size: 0.9rem;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        text-align: center;
+    }
+    
+    .footer {
+        padding: 40px 15px 15px;
+    }
+}
+
